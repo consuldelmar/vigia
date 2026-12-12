@@ -1,0 +1,76 @@
+# Cada hora: revisa los proyectos, publica el panel en GitHub Pages y abre/cierra el aviso «Algo falla».
+name: Vigía
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Revisar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VIGIA_TOKEN: ${{ secrets.VIGIA_TOKEN }}
+        run: python check.py
+
+      # GitHub desactiva las tareas programadas de un repositorio público tras 60 días sin commits.
+      # Se guarda el resultado solo cuando cambia el estado y, si no, una vez al mes como señal de vida.
+      - name: Guardar el estado si cambia
+        run: |
+          python - <<'EOF'
+          import json, os, datetime as dt
+          new = json.load(open("_site/estado.json"))["resumen"]
+          old = json.load(open("estado.json")) if os.path.exists("estado.json") else {}
+          stale = True
+          if old.get("generado"):
+              age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(old["generado"])
+              stale = age.days >= 30
+          if stale or (old.get("estado"), old.get("fallos")) != (new["estado"], new["fallos"]):
+              json.dump(new, open("estado.json", "w"), ensure_ascii=False, indent=1)
+          EOF
+          if [ -n "$(git status --porcelain estado.json)" ]; then
+            git config user.name "vigia"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add estado.json
+            git commit -q -m "Estado: $(python -c 'import json;print(", ".join(f"{k}={v}" for k,v in json.load(open("estado.json"))["estado"].items()))')"
+            git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main || echo "no se pudo guardar el estado"
+          fi
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
