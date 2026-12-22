@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-22T01:36:59+00:00",
+ "generado": "2026-12-22T16:58:21+00:00",
  "estado": {
   "eu-agri-tracker": "ok",
-  "spx-sim": "info",
+  "spx-sim": "aviso",
   "ideoscope": "ok",
   "claude": "info"
  },
