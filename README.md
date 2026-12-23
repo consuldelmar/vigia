@@ -11,7 +11,7 @@ y sin gastar tokens de Claude.
 |---|---|
 | EU Agri Tracker | última actualización correcta, fallos de Actions en 24 h, problemas en la recogida, que la web y el resumen para El Parte respondan |
 | SPX Sim | avisos abiertos del vigía propio, ticks con el mercado abierto, que el último día de mercado esté registrado en los dos modos, aprendizaje nocturno, fallos de Actions, web |
-| Ideoscope | que la web y la imagen para compartir respondan; el estado del último despliegue de Vercel si hay `VIGIA_TOKEN` |
+| Ideopolis | que la web y la imagen para compartir respondan; el estado del último despliegue de Vercel si hay `VIGIA_TOKEN` |
 
 Tres niveles: **bien**, **aviso** (solo en el panel) y **fallo**.
 
@@ -21,7 +21,7 @@ Si algo pasa a **fallo**, el vigía abre un único issue «Algo falla» con la e
 manda por correo. Si cambia lo que falla, añade un comentario. Cuando todo vuelve a funcionar, lo cierra solo.
 Los avisos amarillos no mandan correo.
 
-## Ideoscope (repositorio privado)
+## Ideopolis (repositorio privado)
 
 Para ver el estado del despliegue de Vercel hace falta un token de solo lectura:
 

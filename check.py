@@ -224,7 +224,7 @@ def ideoscope() -> dict:
     else:
         out.append(check("Último despliegue en Vercel", INFO,
                          "repositorio privado: falta el secreto VIGIA_TOKEN para verlo (ver README)"))
-    return {"id": repo, "nombre": "Ideoscope", "url": site, "repo": f"https://github.com/{OWNER}/{repo}",
+    return {"id": repo, "nombre": "Ideopolis", "url": site, "repo": f"https://github.com/{OWNER}/{repo}",
             "checks": out}
 
 
