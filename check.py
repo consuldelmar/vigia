@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 
 OWNER = "consuldelmar"
 TOKEN = os.getenv("GITHUB_TOKEN", "")
-PRIVATE_TOKEN = os.getenv("VIGIA_TOKEN", "")          # opcional: para repos privados (ideoscope)
+PRIVATE_TOKEN = os.getenv("VIGIA_TOKEN", "")          # opcional: para repos privados (ideopolis)
 REPO = os.getenv("GITHUB_REPOSITORY", f"{OWNER}/vigia")
 NOW = dt.datetime.now(dt.timezone.utc)
 MADRID = ZoneInfo("Europe/Madrid")
@@ -209,8 +209,8 @@ def spx() -> dict:
             "checks": out}
 
 
-def ideoscope() -> dict:
-    repo, site = "ideoscope", "https://myideoscope.vercel.app/"
+def ideopolis() -> dict:
+    repo, site = "ideopolis", "https://ideopolis.vercel.app/"
     out = [web("Web", site), web("Imagen para compartir", site + "api/og", AVISO)]
     if PRIVATE_TOKEN:
         code, data = api(f"repos/{OWNER}/{repo}/commits/main/status", PRIVATE_TOKEN)
@@ -329,7 +329,7 @@ def notify(projects: list, generated: str) -> None:
 
 def main() -> int:
     projects = []
-    for fn in (tracker, spx, ideoscope):
+    for fn in (tracker, spx, ideopolis):
         try:
             projects.append(fn())
         except Exception as e:  # noqa: BLE001 — un proyecto roto no tumba el panel

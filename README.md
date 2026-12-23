@@ -26,7 +26,7 @@ Los avisos amarillos no mandan correo.
 Para ver el estado del despliegue de Vercel hace falta un token de solo lectura:
 
 1. GitHub → Settings → Developer settings → Fine-grained tokens → **Generate new token**.
-2. Repository access: *Only select repositories* → `ideoscope`. Permissions → Repository → **Commit statuses: Read-only**.
+2. Repository access: *Only select repositories* → `ideopolis`. Permissions → Repository → **Commit statuses: Read-only**.
 3. En este repositorio: Settings → Secrets and variables → Actions → **New repository secret**,
    nombre `VIGIA_TOKEN`, y pega el token.
 
