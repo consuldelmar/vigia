@@ -1,10 +1,13 @@
 {
- "generado": "2026-12-24T23:35:59+00:00",
+ "generado": "2026-12-25T14:53:44+00:00",
  "estado": {
   "eu-agri-tracker": "ok",
-  "spx-sim": "info",
+  "spx-sim": "fallo",
   "ideopolis": "ok",
   "claude": "info"
  },
- "fallos": []
+ "fallos": [
+  "SPX Sim: Día registrado · momentum",
+  "SPX Sim: Día registrado · conservador"
+ ]
 }
